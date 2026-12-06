@@ -14,7 +14,7 @@ conda install -c bioconda -c conda-forge diamond pigz xinehc::lynx
 ### Database setup
 Download the latest database from [Zenodo](https://doi.org/10.5281/zenodo.17536666):
 ```bash
-wget -qN --show-progress https://zenodo.org/records/20373777/files/db.fa
+wget -qN --show-progress https://zenodo.org/records/24890667/files/db.fa
 ```
 
 ### Run Lynx
@@ -42,10 +42,12 @@ sample  61.96256249999998
 
 The `output.abundance.tsv` file contains estimated ARG copies and the associated abundances in copies per genome (i.e., ARG copies divided by genome copies):
 ```text
-sample  type         subtype  copy                abundance
+sample  type          subtype  copy                abundance
 ...
-sample  sulfonamide  sul1     2.1580000000000004  0.0348274815135349
-sample  sulfonamide  sul2     169.33200000000116  2.7328114456209134
-sample  sulfonamide  sul3     26.763499999999997  0.4319301675104222
+sample  sulfonamide   sul2     169.6515000000011   2.737967784983088
+sample  sulfonamide   sul3     26.407499999999985  0.426184762775103
+sample  tetracycline  tet(A)   132.9155000000008   2.14509366038567
+sample  tetracycline  tet(D)   14.866000000000014  0.2399190640316081
+sample  tetracycline  tet(L)   7.928500000000006   0.12795629619094606
 ...
 ```
