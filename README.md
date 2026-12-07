@@ -14,7 +14,9 @@ conda install -c bioconda -c conda-forge diamond pigz xinehc::lynx
 ### Database setup
 Download the latest database from [Zenodo](https://doi.org/10.5281/zenodo.17536666):
 ```bash
-wget -qN --show-progress https://zenodo.org/records/24890667/files/db.fa
+curl -sL "https://zenodo.org/api/records/17536666/versions/latest" \
+  | grep -oE 'records/[0-9]+/files/db\.fa' \
+  | xargs -I{} wget -qN --show-progress "https://zenodo.org/{}"
 ```
 
 ### Run Lynx
@@ -46,7 +48,7 @@ sample  type          subtype  copy                abundance
 ...
 sample  sulfonamide   sul2     169.6515000000011   2.737967784983088
 sample  sulfonamide   sul3     26.407499999999985  0.426184762775103
-sample  tetracycline  tet(A)   132.9155000000008   2.14509366038567
+sample  tetracycline  tet(A)   163.34649999999962  2.636212793814001
 sample  tetracycline  tet(D)   14.866000000000014  0.2399190640316081
 sample  tetracycline  tet(L)   7.928500000000006   0.12795629619094606
 ...
