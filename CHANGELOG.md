@@ -1,4 +1,9 @@
 # Changelog
+## [0.1.4] - 2026-12-12
+### Added
+- Add --detail.
+
+
 ## [0.1.3] - 2026-11-27
 ### Added
 - Add --level.

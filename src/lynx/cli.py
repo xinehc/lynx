@@ -80,6 +80,11 @@ def cli():
         help='Files are single-end. If not given then merge forward|reverse files with <_(1|2)>, <_(R1|R2)> or <_(fwd|rev)>.')
 
     optional.add_argument(
+        '--detail',
+        action='store_true',
+        help='Show Ambler classes for beta-lactamases and superfamilies for multidrug efflux pumps.')
+
+    optional.add_argument(
         '-l',
         '--level',
         metavar='STR',
@@ -122,7 +127,7 @@ def cli():
     args.func(**{key: val for key, val in vars(args).items() if key != 'func'})
 
 
-def parse(file, id, cov, a, b, level=2):
+def parse(file, id, cov, a, b, level=2, detail=False):
     try:
         acopy = {x: 0 for x in a}
         bcopy = {x: 0 for x in b}
@@ -146,7 +151,7 @@ def parse(file, id, cov, a, b, level=2):
                             s = median(scov_at_max) / 100
                             if sseqid_at_max.startswith('SARG'):
                                 group = sseqid_at_max.split('|', 3)[1: level + 1]
-                                group[0] = group[0].split('@', 1)[0]
+                                group[0] = group[0].replace('_', ' ') if detail else group[0].replace('_', ' ').split('@', 1)[0]
                                 scopy[tuple(group)] += s
                             else:
                                 m = sseqid_at_max.split('-')[0]
@@ -221,7 +226,7 @@ def check(files, db, out, single, force, level):
     return items, levels[:levels.index(level) + 1]
 
 
-def run(files, db, out, single, force, id, cov, threads, level='subtype'):
+def run(files, db, out, single, force, id, cov, threads, level, detail):
     threads = max(1, threads or 1)
     log.info('Aligning reads ...')
     with logging_redirect_tqdm():
@@ -271,7 +276,7 @@ def run(files, db, out, single, force, id, cov, threads, level='subtype'):
     a = {x[0] for x in acnt.most_common(8)}
     b = {x[0] for x in bcnt.most_common(8)}
 
-    worker = partial(parse, id=id, cov=cov, a=a, b=b, level=len(levels))
+    worker = partial(parse, id=id, cov=cov, a=a, b=b, level=len(levels), detail=detail)
     with open(f'{out}/output.abundance.tsv', 'w') as f1, open(f'{out}/output.genome.tsv', 'w') as f2:
         f1.write('\t'.join(('sample', *levels, 'copy', 'abundance')) + '\n')
         f2.write('sample\tgenome\n')
