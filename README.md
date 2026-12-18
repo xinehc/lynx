@@ -8,21 +8,21 @@ Lynx: lightweight profiling of antibiotic resistance genes from short-read metag
 <a href="https://anaconda.org/xinehc/lynx"> <img src="https://anaconda.org/xinehc/lynx/badges/latest_release_date.svg" /> </a>
 
 ```bash
-conda install -c bioconda -c conda-forge diamond pigz xinehc::lynx
+conda install -c bioconda -c conda-forge diamond pigz wget xinehc::lynx
 ```
 
 ### Database setup
 Download the latest database from [Zenodo](https://doi.org/10.5281/zenodo.17536666):
 ```bash
-curl -sL "https://zenodo.org/api/records/17536666/versions/latest" \
-  | grep -oE 'records/[0-9]+/files/db\.fa' \
-  | xargs -I{} wget -qN --show-progress "https://zenodo.org/{}"
+curl -sL 'https://zenodo.org/api/records/17536666/versions/latest' \
+  | tee >(grep -oE '"version" *: *"[^"]+"' | cut -d'"' -f4 | xargs -I{} echo 'Downloading database ver. {} ...' >&2) \
+  | grep -oE 'records/[0-9]+/files/db\.fa' | xargs -I{} wget -qN --show-progress 'https://zenodo.org/{}'
 ```
 
 ### Run Lynx
 Download an [example dataset](https://zenodo.org/records/15681353) containing 1,000,000 paired-end short reads:
 ```bash
-wget -qN --show-progress https://zenodo.org/records/15681353/files/example.tar.gz
+wget -qN --show-progress 'https://zenodo.org/records/15681353/files/example.tar.gz'
 tar -xvf example.tar.gz
 ```
 
